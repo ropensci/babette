@@ -142,9 +142,6 @@ bbt_run_from_model <- function(
       beautier::get_alignment_id(fasta_filename), ".log"
     )
   }
-  if (is.na(inference_model$mcmc$tracelog$filename)) {
-    stop("inference_model$mcmc$tracelog$filename should not be missing.")
-  }
   check_true(
     file.exists(normalizePath(inference_model$mcmc$tracelog$filename)) &&
     length(

@@ -7,3 +7,14 @@ test_that("use", {
   beastier::remove_beaustier_folders()
   beastier::check_empty_beaustier_folders()
 })
+
+test_that("abuse: BEAST2 not installed", {
+  local_mocked_bindings(
+    is_beast2_installed = function(...) FALSE,
+    .package = "beastier"
+  )
+  expect_error(
+    bbt_self_test(),
+    "Beast2 must be installed for bbt_self_test."
+  )
+})

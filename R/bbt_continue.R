@@ -133,11 +133,6 @@ bbt_continue <- function(
     )
   }
 
-  if (is.na(inference_model$mcmc$tracelog$filename)) {
-    stop(
-      "Expected inference_model$mcmc$tracelog$filename not to be missing."
-    )
-  }
   if (!file.exists(normalizePath(inference_model$mcmc$tracelog$filename))) {
     stop(
       "'mcmc$tracelog$filename' not found. \n",

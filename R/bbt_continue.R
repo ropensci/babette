@@ -133,6 +133,11 @@ bbt_continue <- function(
     )
   }
 
+  if (is.na(inference_model$mcmc$tracelog$filename)) {
+    stop(
+      "Expected inference_model$mcmc$tracelog$filename not to be missing."
+    )
+  }
   if (!file.exists(normalizePath(inference_model$mcmc$tracelog$filename))) {
     stop(
       "'mcmc$tracelog$filename' not found. \n",
@@ -190,9 +195,14 @@ bbt_continue <- function(
     inference_model$mcmc$treelog$filename
   )
 
-  check_true(inherits(out[[1]], "multiPhylo"))
+  if (!inherits(out[[1]], "multiPhylo")) {
+    stop("Expected out to be a multiPhylo object.")
+  }
   n_trees_in_output <- length(out[[1]])
-  check_true(n_trees_in_file == n_trees_in_output)
+
+  if (n_trees_in_file != n_trees_in_output) {
+    stop("Expected n_trees_in_files to be equal to n_trees_in_output")
+  }
 
   # Process the package specific output,
   # for example, add an 'ns' atributed for Nested Sampling

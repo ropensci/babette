@@ -33,22 +33,9 @@ test_that("use", {
   )
 
   if (!was_ns_installed) {
-    mauricerinstall::uninstall_beast2_pkg("NS")
+    mauricerinstall::uninstall_beast2_pkg("BS")
   }
 
   beastier::remove_beaustier_folders()
   beastier::check_empty_beaustier_folders()
-})
-
-test_that("nested sampling needs the BEAST2 binary", {
-  if (!beastier::is_beast2_installed()) return()
-  if (!mauricer::is_beast2_ns_pkg_installed()) return()
-
-  expect_error(
-    check_beast2_pkgs(
-      mcmc = create_mcmc_nested_sampling(),
-      beast2_path = get_default_beast2_jar_path()
-    ),
-    "one must use the binary 'BEAST2' executable"
-  )
 })

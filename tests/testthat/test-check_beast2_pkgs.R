@@ -33,7 +33,7 @@ test_that("use", {
   )
 
   if (!was_ns_installed) {
-    mauricerinstall::uninstall_beast2_pkg("BS")
+    mauricerinstall::uninstall_beast2_pkg("NS")
   }
 
   beastier::remove_beaustier_folders()

@@ -277,3 +277,54 @@ test_that("bbt_run_from_model accepts tipdates_filename if file exists", {
     )
   )
 })
+
+test_that("abuse: trees are not parsed as a multiPhylo", {
+  if (!beastier::is_beast2_installed()) return()
+
+  inference_model <- beautier::create_test_inference_model()
+  beast2_options <- create_beast2_options()
+  local_mocked_bindings(
+    parse_beast_output_files = function(...) {
+      list(trees = "not a multiPhylo", estimates = NA)
+    },
+    .package = "tracerer"
+  )
+  expect_error(
+    bbt_run_from_model(
+      fasta_filename = get_babette_path("anthus_aco.fas"),
+      inference_model = inference_model,
+      beast2_options = beast2_options
+    ),
+    "out\\[\\[1\\]\\] should be multiPhylo."
+  )
+  bbt_delete_temp_files(
+    inference_model = inference_model,
+    beast2_options = beast2_options
+  )
+})
+
+test_that("abuse: number of trees in file and output differ", {
+  if (!beastier::is_beast2_installed()) return()
+
+  inference_model <- beautier::create_test_inference_model()
+  beast2_options <- create_beast2_options()
+  local_mocked_bindings(
+    parse_beast_output_files = function(...) {
+      # One tree only, where the treelog file has more trees
+      list(trees = c(ape::rcoal(3)), estimates = NA)
+    },
+    .package = "tracerer"
+  )
+  expect_error(
+    bbt_run_from_model(
+      fasta_filename = get_babette_path("anthus_aco.fas"),
+      inference_model = inference_model,
+      beast2_options = beast2_options
+    ),
+    "n_trees_in_file should be equal to n_trees_in_output."
+  )
+  bbt_delete_temp_files(
+    inference_model = inference_model,
+    beast2_options = beast2_options
+  )
+})

@@ -733,3 +733,45 @@ test_that("with tip dating", {
   beastier::remove_beaustier_folders()
   beastier::check_empty_beaustier_folders()
 })
+
+test_that("bbt_run: minimal use", {
+  skip_if_not(beastier::is_beast2_installed(), message = "beast2 not installed")
+
+  mcmc <- create_test_mcmc()
+  beast2_input_filename <- beastier::create_temp_input_filename()
+  beast2_output_state_filename <- beastier::create_temp_state_filename()
+  out <- bbt_run(
+    fasta_filename = get_babette_path("anthus_aco.fas"),
+    mcmc = mcmc,
+    beast2_input_filename = beast2_input_filename,
+    beast2_output_state_filename = beast2_output_state_filename
+  )
+  expect_true("estimates" %in% names(out))
+  expect_true("anthus_aco_trees" %in% names(out))
+  expect_true("operators" %in% names(out))
+  expect_true("output" %in% names(out))
+
+  bbt_delete_temp_files(
+    inference_model = create_inference_model(mcmc = mcmc),
+    beast2_options = create_beast2_options(
+      input_filename = beast2_input_filename,
+      output_state_filename = beast2_output_state_filename
+    )
+  )
+  beastier::remove_beaustier_folders()
+  beastier::check_empty_beaustier_folders()
+})
+
+test_that("bbt_run: warns for a DropBox path", {
+  # The FASTA file does not exist, so 'bbt_run' fails after warning
+  warnings <- capture_warnings(
+    expect_error(
+      bbt_run(
+        fasta_filename = "~/Dropbox/anthus_aco.fas",
+        mcmc = create_test_mcmc()
+      )
+    )
+  )
+  expect_true(length(warnings) > 0)
+  expect_true(all(grepl("Dropbox folder", warnings)))
+})

@@ -103,3 +103,25 @@ test_that("state file in root folder", {
   )
   sink()
 })
+
+test_that("file that cannot be deleted", {
+  skip_on_os("windows")
+
+  # A non-empty folder can be 'created' (as it already exists),
+  # but cannot be removed by 'file.remove'
+  folder_name <- tempfile()
+  dir.create(folder_name)
+  file.create(file.path(folder_name, "file_in_folder.txt"))
+
+  inference_model <- beautier::create_test_inference_model()
+  beast2_options <- create_beast2_options(
+    output_state_filename = folder_name
+  )
+  expect_error(
+    suppressWarnings(
+      prepare_file_creation(inference_model, beast2_options)
+    ),
+    "filename should not exist, as it has been deleted."
+  )
+  unlink(folder_name, recursive = TRUE)
+})

@@ -142,9 +142,6 @@ bbt_run_from_model <- function(
       beautier::get_alignment_id(fasta_filename), ".log"
     )
   }
-  if (is.na(inference_model$mcmc$tracelog$filename)) {
-    stop("inference_model$mcmc$tracelog$filename should not be missing.")
-  }
   check_true(
     file.exists(normalizePath(inference_model$mcmc$tracelog$filename)) &&
     length(
@@ -201,13 +198,9 @@ bbt_run_from_model <- function(
   n_trees_in_file <- tracerer::count_trees_in_file(
     inference_model$mcmc$treelog$filename
   )
-  if (!inherits(out[[1]], "multiPhylo")) {
-    stop("out[[1]] should be multiPhylo.")
-  }
+  check_true(inherits(out[[1]], "multiPhylo"))
   n_trees_in_output <- length(out[[1]])
-  if (n_trees_in_file != n_trees_in_output) {
-    stop("n_trees_in_file should be equal to n_trees_in_output.")
-  }
+  check_true(n_trees_in_file == n_trees_in_output)
 
   # Process the package specific output,
   # for example, add an 'ns' atributed for Nested Sampling

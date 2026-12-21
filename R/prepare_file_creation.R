@@ -56,9 +56,7 @@ prepare_file_creation <- function(
       )
     }
     file.remove(filename)
-    if (file.exists(filename)) {
-      stop("filename should not exist, as it has been deleted.")
-    }
+    check_true(!file.exists(filename))
   }
   invisible(inference_model)
 }

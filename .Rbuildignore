@@ -15,3 +15,6 @@
 ^Meta$
 ^mlc_config\.json$
 ^CITATION\.cff$
+^docs$
+^zensical\.toml$
+^site$
